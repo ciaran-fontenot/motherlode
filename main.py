@@ -56,6 +56,11 @@ def main():
                     asteroid.split()
                     shot.kill()
 
+        for pizza in pizzas:
+            if pizza.collides_with_circle(player):
+                log_event("player_hit_by_pizza")
+                print("Game over!")
+                sys.exit()
         screen.fill("black")
         for thing in pizzas:
             thing.draw(screen)
