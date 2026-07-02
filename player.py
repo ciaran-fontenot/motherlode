@@ -46,7 +46,17 @@ class Player(CircleShape):
         unit_vector = pygame.Vector2(0, 1)
         rotated_vector = unit_vector.rotate(self.rotation)
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
-        self.position += rotated_with_speed_vector
+        new_position = self.position + rotated_with_speed_vector
+        if new_position.x < 0:
+            new_position.x = 0
+        if new_position.x > SCREEN_WIDTH:
+            new_position.x = SCREEN_WIDTH
+        if new_position.y < 0:
+            new_position.y = 0
+        if new_position.y > SCREEN_HEIGHT:
+            new_position.y = SCREEN_HEIGHT
+
+        self.position = new_position
 
     def shoot(self) -> None:
         if self.cooldown > 0:

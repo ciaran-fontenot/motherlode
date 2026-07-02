@@ -13,8 +13,8 @@ class PizzaSlice(pygame.sprite.Sprite):
         self.position = position
         self.radius = radius
         self.rotation = rotation
-        self.cast_time = 3
-        self.max_cast_time = 3
+        self.cast_time = 2
+        self.max_cast_time = 2
 
     def triangle(self) -> list[pygame.Vector2]:
         height = pygame.Vector2(0, 1).rotate(self.rotation)
