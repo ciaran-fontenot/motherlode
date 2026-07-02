@@ -24,16 +24,17 @@ def main():
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     shots = pygame.sprite.Group()
+    pizzas = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
     Shot.containers = (shots, drawable, updatable)
     Rock_Man.containers = (drawable, updatable)
-    PizzaSlice.containers = (drawable, updatable)
+    PizzaSlice.containers = (pizzas, updatable)
 
     asteroid_field = AsteroidField()
-    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/1.3)
     rock_man = Rock_Man(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
     while True:
@@ -56,6 +57,8 @@ def main():
                     shot.kill()
 
         screen.fill("black")
+        for thing in pizzas:
+            thing.draw(screen)
         for thing in drawable:
             thing.draw(screen)
         pygame.display.flip()
