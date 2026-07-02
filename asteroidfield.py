@@ -35,7 +35,7 @@ class AsteroidField(pygame.sprite.Sprite):
 
     def __init__(self) -> None:
         pygame.sprite.Sprite.__init__(self, self.containers)
-        self.spawn_timer = 0.0
+        self.spawn_timer = -ASTEROID_SPAWN_DELAY
 
     def spawn(
         self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2

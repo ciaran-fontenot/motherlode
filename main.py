@@ -6,6 +6,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
 from rock_man import Rock_Man
+from pizza import PizzaSlice
 import sys
 
 def main():
@@ -29,6 +30,7 @@ def main():
     AsteroidField.containers = (updatable)
     Shot.containers = (shots, drawable, updatable)
     Rock_Man.containers = (drawable, updatable)
+    PizzaSlice.containers = (drawable, updatable)
 
     asteroid_field = AsteroidField()
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
