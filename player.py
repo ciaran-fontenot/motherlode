@@ -8,6 +8,7 @@ class Player(CircleShape):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 180
         self.cooldown = 0
+        self.lives = 3
         # in the Player class
     def triangle(self) -> list[pygame.Vector2]:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -17,7 +18,8 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
     def draw(self, screen):
-        pygame.draw.polygon(screen, "white", self.triangle(), LINE_WIDTH)
+        color = ("white", "red", "yellow", "white")
+        pygame.draw.polygon(screen, color[self.lives], self.triangle(), LINE_WIDTH)
     def rotate(self, dt: float) -> None:
         self.rotation += PLAYER_TURN_SPEED*dt
     def update(self, dt: float) -> None:
@@ -49,5 +51,9 @@ class Player(CircleShape):
         shot.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
         self.cooldown = PLAYER_SHOOT_COOLDOWN_SECONDS
 
-    def get_hit(self, other) -> None:
-        self.kill()
+    def get_hit(self) -> None:
+        if self.lives > 1:
+            self.lives -= 1
+        else:
+            self.kill()
+            print("Game over!")
