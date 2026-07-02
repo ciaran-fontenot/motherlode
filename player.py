@@ -3,6 +3,9 @@ from shot import Shot
 from constants import *
 import pygame
 
+pygame.mixer.init()
+alarm = pygame.mixer.Sound("alarmbuzzer.ogg")
+
 class Player(CircleShape):
     def __init__(self, x: float, y: float)-> None:
         super().__init__(x, y, PLAYER_RADIUS)
@@ -75,6 +78,7 @@ class Player(CircleShape):
         self.blink_cooldown = 15
 
     def get_hit(self) -> None:
+        alarm.play()
         if self.lives > 1:
             self.lives -= 1
         else:
