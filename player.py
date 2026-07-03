@@ -131,16 +131,16 @@ class Player(CircleShape):
             self.sound_timer = 0.5
             return
         if self.sound_timer < 0 and self.lives == 3:
-            davood_1.play()
+            # davood_1.play()
             self.sound_playing = False
         if self.sound_timer < 0 and self.lives == 2:
-            davood_2.play()
+            # davood_2.play()
             self.sound_playing = False
         if self.sound_timer < 0 and self.lives == 1:
-            davood_3.play()
+            # davood_3.play()
             self.sound_playing = False
         if self.sound_timer < 0 and self.lives == 0:
-            davood_4.play()
+            # davood_4.play()
             self.sound_playing = False
             self.kill()
             print("Game over!")
