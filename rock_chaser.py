@@ -13,6 +13,7 @@ class Chaser_Man(CircleShape):
         self.image_position: pygame.Vector2 = self.position - pygame.Vector2(self.image.get_width() / 2, self.image.get_height() / 2)
         self.chasee = chasee
         self.cooldown = ROCK_CHASER_ATTACK_COOLDOWN
+        self.health = ROCK_CHASER_HEALTH
 
     def draw(self, screen: pygame.Surface):
         rotated_image = pygame.transform.rotate(self.image, -self.rotation)
@@ -42,6 +43,11 @@ class Chaser_Man(CircleShape):
             new_position.y = SCREEN_HEIGHT
 
         self.position = new_position
+
+    def get_hit(self):
+        self.health -= 1
+        if self.health < 1:
+            self.kill()
 
 
     def pizza_time(self) -> None:

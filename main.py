@@ -64,6 +64,11 @@ def main():
                 log_event("player_chaser_hit")
                 player.get_hit()
                 chaser.cooldown = ROCK_CHASER_ATTACK_COOLDOWN
+            for shot in shots:
+                if chaser.collides_with(shot):
+                    log_event("chaser_shot")
+                    chaser.get_hit()
+                    shot.kill()
 
         for pizza in pizzas:
             if pizza.collides_with_circle(player):
