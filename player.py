@@ -19,6 +19,7 @@ class Player(CircleShape):
         self.lives = 4
         self.sound_playing = False
         self.sound_timer = 0
+        self.get_hit_timer = 0
         # in the Player class
     def triangle(self) -> list[pygame.Vector2]:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -57,6 +58,7 @@ class Player(CircleShape):
 
         self.cooldown -= dt
         self.blink_cooldown -= dt
+        self.get_hit_timer -= dt
 
     def move(self, dt: float) -> None:
         unit_vector = pygame.Vector2(0, 1)
@@ -141,13 +143,13 @@ class Player(CircleShape):
             davood_4.play()
             self.sound_playing = False
             self.kill()
+            print("Game over!")
 
 
 
 
     def get_hit(self) -> None:
-        self.play_sounds()
-        if self.lives > 0:
+        if self.lives > 0 and self.get_hit_timer < 0:
+            self.play_sounds()
             self.lives -= 1
-        else:
-            print("Game over!")
+            self.get_hit_timer = 1.5
