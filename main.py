@@ -73,6 +73,10 @@ def main():
                     chaser.get_hit()
                     shot.kill()
 
+        for shot in shots:
+            if rock_man.collides_with(shot):
+                rock_man.get_shot()
+                shot.kill()
         for pizza in pizzas:
             if pizza.collides_with_circle(player):
                 log_event("player_hit_by_pizza")

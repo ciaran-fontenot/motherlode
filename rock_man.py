@@ -17,6 +17,7 @@ class Rock_Man(CircleShape):
         self.chaser_cooldown = 5
         self.num_casts = 0
         self.chaser_exists = False
+        self.health = ROCK_MAN_HEALTH
 
     def draw(self, screen: pygame.Surface):
         rotated_image = pygame.transform.rotate(self.image, -self.rotation)
@@ -47,3 +48,8 @@ class Rock_Man(CircleShape):
     def spawn_chaser(self) -> None:
         chaser = Chaser_Man(0, 0, self.target)
         self.chaser_exists = True
+
+    def get_shot(self) -> None:
+        self.health -= 1
+        if self.health == 0:
+            self.kill()
