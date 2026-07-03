@@ -1,11 +1,12 @@
 import pygame
 from logger import log_state, log_event
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT
+from constants import ROCK_CHASER_ATTACK_COOLDOWN, SCREEN_WIDTH, SCREEN_HEIGHT
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
 from rock_man import Rock_Man
+from rock_chaser import Chaser_Man
 from pizza import PizzaSlice
 import sys
 
@@ -26,6 +27,7 @@ def main():
     asteroids = pygame.sprite.Group()
     shots = pygame.sprite.Group()
     pizzas = pygame.sprite.Group()
+    rock_chaser = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
@@ -33,10 +35,12 @@ def main():
     Shot.containers = (shots, drawable, updatable)
     Rock_Man.containers = (drawable, updatable)
     PizzaSlice.containers = (pizzas, updatable)
+    Chaser_Man.containers = (updatable, drawable, rock_chaser)
 
     asteroid_field = AsteroidField()
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/1.3)
     rock_man = Rock_Man(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    chaser_man = Chaser_Man(0, 0, player)
 
     while True:
         log_state()
@@ -55,6 +59,11 @@ def main():
                     log_event("asteroid_shot")
                     asteroid.split()
                     shot.kill()
+        for chaser in rock_chaser:
+            if chaser.collides_with(player) and (chaser.cooldown < 0):
+                log_event("player_chaser_hit")
+                player.get_hit()
+                chaser.cooldown = ROCK_CHASER_ATTACK_COOLDOWN
 
         for pizza in pizzas:
             if pizza.collides_with_circle(player):
