@@ -39,14 +39,17 @@ def main():
 
     asteroid_field = AsteroidField()
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/1.3)
-    rock_man = Rock_Man(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
-    chaser_man = Chaser_Man(0, 0, player)
+    rock_man = Rock_Man(SCREEN_WIDTH/2, SCREEN_HEIGHT/2, player)
 
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        if len(rock_chaser) == 0:
+            rock_man.chaser_exists = False
+
         updatable.update(dt)
         for asteroid in asteroids:
             collision = asteroid.collides_with(player)

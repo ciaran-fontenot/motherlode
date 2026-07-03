@@ -5,6 +5,10 @@ import pygame
 
 pygame.mixer.init()
 alarm = pygame.mixer.Sound("alarmbuzzer.ogg")
+davood_1 = pygame.mixer.Sound("Davood 1.mp3")
+davood_2 = pygame.mixer.Sound("Davood 2.mp3")
+davood_3 = pygame.mixer.Sound("Davood 3.mp3")
+davood_4 = pygame.mixer.Sound("Davood 4.mp3")
 
 class Player(CircleShape):
     def __init__(self, x: float, y: float)-> None:
@@ -12,7 +16,9 @@ class Player(CircleShape):
         self.rotation = 180
         self.cooldown = 0
         self.blink_cooldown = 0
-        self.lives = 3
+        self.lives = 4
+        self.sound_playing = False
+        self.sound_timer = 0
         # in the Player class
     def triangle(self) -> list[pygame.Vector2]:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -22,7 +28,7 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
     def draw(self, screen):
-        color = ("white", "red", "yellow", "white")
+        color = ("black", "red", "orange", "yellow", "white")
         pygame.draw.polygon(screen, color[self.lives], self.triangle(), LINE_WIDTH)
     def rotate(self, dt: float) -> None:
         self.rotation += PLAYER_TURN_SPEED*dt
@@ -45,6 +51,9 @@ class Player(CircleShape):
             self.shoot()
         if keys[pygame.K_f]:
             self.blink()
+        if self.sound_playing:
+            self.sound_timer -= dt
+            self.play_sounds()
 
         self.cooldown -= dt
         self.blink_cooldown -= dt
@@ -113,10 +122,32 @@ class Player(CircleShape):
         self.position += rotated_with_distance_vector
         self.blink_cooldown = 15
 
+    def play_sounds(self) -> None:
+        if self.sound_playing == False:
+            self.sound_playing = True
+            alarm.play()
+            self.sound_timer = 0.5
+            return
+        if self.sound_timer < 0 and self.lives == 3:
+            davood_1.play()
+            self.sound_playing = False
+        if self.sound_timer < 0 and self.lives == 2:
+            davood_2.play()
+            self.sound_playing = False
+        if self.sound_timer < 0 and self.lives == 1:
+            davood_3.play()
+            self.sound_playing = False
+        if self.sound_timer < 0 and self.lives == 0:
+            davood_4.play()
+            self.sound_playing = False
+            self.kill()
+
+
+
+
     def get_hit(self) -> None:
-        alarm.play()
-        if self.lives > 1:
+        self.play_sounds()
+        if self.lives > 0:
             self.lives -= 1
         else:
-            self.kill()
             print("Game over!")
